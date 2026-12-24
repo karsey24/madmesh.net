@@ -6,13 +6,13 @@ const midwestMeshes = [
 		name: "Chicagoland Mesh",
 		location: "Chicago, Illinois",
 		description:
-			"One of the largest mesh communities in the Midwest. Great source for hardware tips and large-scale network building.",
+			"One of the largest mesh communities in the Midwest, with good documentation on hardware and large networks.",
 		url: "https://chicagolandmesh.org/",
 	},
 	{
 		name: "Iowa Mesh",
 		location: "Iowa",
-		description: "Group representing mesh communities across the entire state of Iowa.",
+		description: "Statewide group connecting mesh communities across Iowa.",
 		url: "https://iowamesh.net/",
 	},
 	{
@@ -24,14 +24,20 @@ const midwestMeshes = [
 	{
 		name: "MSPMesh",
 		location: "Minnesota",
-		description: "Rapidly-growing mesh community in the Twin Cities region and across greater Minnesota.",
+		description: "Active mesh community in the Twin Cities and across Minnesota.",
 		url: "https://mspmesh.org/",
 	},
 	{
-		name: "Hoosier Mesh",
+		name: "Indiana Mesh Alliance",
 		location: "Indiana",
-		description: "Community-powered connectivity for Indiana.",
-		url: "https://hoosiermesh.org/",
+		description: "Volunteer network building solar-powered mesh relays across Indiana.",
+		url: "https://indianamesh.org/",
+	},
+	{
+		name: "OKI Mesh",
+		location: "Ohio, Kentucky & Indiana",
+		description: "MeshCore network serving the Ohio, Kentucky, and Indiana tri-state region (formerly Hoosier Mesh).",
+		url: "https://okimesh.org/",
 	},
 ];
 
@@ -40,10 +46,15 @@ const otherNotableMeshes = [
 		name: "Austin Mesh",
 		location: "Austin, TX",
 		url: "https://www.austinmesh.org/",
-		description: "The original inspiration for Madison Mesh with excellent documentation.",
+		description: "The original inspiration for Madison Mesh, with thorough documentation.",
 	},
 	{ name: "bayme.sh", location: "San Francisco Bay Area, CA", url: "https://bayme.sh/", description: "" },
-	{ name: "Denver Mesh", location: "Denver, CO", url: "https://denvermesh.org/", description: "" },
+	{
+		name: "Colorado Mesh",
+		location: "Colorado",
+		url: "https://coloradomesh.org/",
+		description: "Formerly Denver Mesh; covers Denver, the Front Range, and Colorado.",
+	},
 	{ name: "DFW / North Texas Mesh", location: "North Texas", url: "https://ntxmesh.com/", description: "" },
 	{ name: "NC Mesh", location: "North Carolina", url: "https://ncmesh.net/", description: "" },
 	{ name: "Mesh Oregon", location: "Portland, OR", url: "https://meshoregon.com/", description: "" },
@@ -57,19 +68,41 @@ const otherNotableMeshes = [
 		name: "YYC Mesh",
 		location: "Calgary, AB (Canada)",
 		url: "https://yycmesh.com/",
-		description: "Check out their website for helpful build guides.",
+		description: "Good build guides and documentation.",
 	},
 	{
 		name: "Meshtastic.org's list of communities",
 		location: "Global",
 		url: "https://meshtastic.org/docs/community/local-groups/",
-		description:
-			"Every other known mesh community around the world, big and small, compiled by the Meshtastic project.",
+		description: "Global directory of local mesh groups maintained by the Meshtastic project.",
 	},
 ];
+
+const allListedMeshes = [
+	{ name: "Meshconsin", url: "https://meshconsin.org/" },
+	{ name: "Waunamesh", url: "https://waunamesh.org/" },
+	...midwestMeshes,
+	...otherNotableMeshes,
+];
+
+const meshListJsonLd = {
+	"@type": "ItemList",
+	name: "Regional and Notable Mesh Radio Networks",
+	itemListElement: allListedMeshes.map((mesh, index) => ({
+		"@type": "ListItem",
+		position: index + 1,
+		name: mesh.name,
+		url: mesh.url,
+	})),
+};
 ---
 
-<Layout title="Other Meshes" description="Links to other notable mesh networks.">
+<Layout
+	title="Other Meshes"
+	description="Links to other mesh radio networks."
+	pageType="CollectionPage"
+	webPageProps={{ mainEntity: meshListJsonLd }}
+>
 	<div class="container">
 		<section class="section">
 			<h1>Other Meshes</h1>
@@ -79,20 +112,14 @@ const otherNotableMeshes = [
 					<h3>
 						<a href="https://meshconsin.org/" target="_blank" rel="noopener noreferrer">Meshconsin</a>
 					</h3>
-					<p>
-						Our friends across the rest of the state and the best statewide coordination hub for
-						Wisconsin.
-					</p>
+					<p>Our friends across the rest of Wisconsin and the main statewide mesh community.</p>
 				</div>
 				<div class="card">
 					<span class="card-badge">Our Nearest Neighbor</span>
 					<h3>
 						<a href="https://waunamesh.org/" target="_blank" rel="noopener noreferrer">Waunamesh</a>
 					</h3>
-					<p>
-						Waunakee is just north of Madison, and they are another great source for local mesh
-						networking insights.
-					</p>
+					<p>Our closest neighbor, covering Waunakee just north of Madison.</p>
 				</div>
 			</div>
 		</section>
@@ -108,7 +135,7 @@ const otherNotableMeshes = [
 			<div class="card-grid">
 				{
 					midwestMeshes.map((mesh) => (
-						<div class={`card${mesh.highlight ? " card-highlight" : ""}`}>
+						<div class="card">
 							<h3>
 								<a href={mesh.url} target="_blank" rel="noopener noreferrer">
 									{mesh.name}

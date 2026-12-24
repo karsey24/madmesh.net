@@ -5,5 +5,10 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: cloudflare()
+	site: 'https://madmesh.net',
+	compressHTML: true,
+	session: false,
+	adapter: cloudflare({
+		imageService: 'passthrough',
+	}),
 });

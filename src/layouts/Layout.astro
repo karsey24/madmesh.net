@@ -1,19 +1,120 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import PageBanner from "../components/PageBanner.astro";
-import msnLogo from "../assets/logo.png";
+import logoOg from "../assets/logo-og.png";
+
+type JsonLdNode = Record<string, unknown>;
 
 interface Props {
 	title?: string;
 	description?: string;
+	pageType?: string;
+	webPageProps?: JsonLdNode;
+	ogImage?: string;
+	ogImageAlt?: string;
+	twitterCard?: "summary" | "summary_large_image";
+	jsonLd?: JsonLdNode | JsonLdNode[];
 }
 
-const { title = "Madison Mesh", description = "Building an open mesh radio network in Madison, Wisconsin." } =
-	Astro.props;
+const {
+	title = "Madison Mesh",
+	description = "Building an open mesh radio network in Madison, Wisconsin.",
+	pageType = "WebPage",
+	webPageProps,
+	ogImage,
+	ogImageAlt = "Madison Mesh logo",
+	twitterCard,
+	jsonLd,
+} = Astro.props;
 
-const fullTitle = title === "Madison Mesh" ? title : `${title} | Madison Mesh`;
+const siteOrigin = Astro.site ?? new URL("https://madmesh.net");
 const isHomePage = Astro.url.pathname === "/";
+const normalizedPath = isHomePage ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const canonicalUrl = new URL(normalizedPath, siteOrigin).href;
+const fullTitle = title === "Madison Mesh" ? title : `${title} | Madison Mesh`;
+
+const resolvedOgImage = new URL(ogImage ?? logoOg.src, siteOrigin).href;
+const resolvedTwitterCard = twitterCard ?? (ogImage ? "summary_large_image" : "summary");
+const useDefaultOgDimensions = !ogImage;
+
+const orgId = new URL("/#organization", siteOrigin).href;
+const websiteId = new URL("/#website", siteOrigin).href;
+const webpageId = `${canonicalUrl}#webpage`;
+
+const extraJsonLd = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+
+const graph: JsonLdNode[] = [
+	{
+		"@type": "Organization",
+		"@id": orgId,
+		name: "Madison Mesh",
+		url: new URL("/", siteOrigin).href,
+		description: "Community-owned decentralized LoRa mesh radio network in Madison, Wisconsin.",
+		logo: {
+			"@type": "ImageObject",
+			url: new URL(logoOg.src, siteOrigin).href,
+			width: logoOg.width,
+			height: logoOg.height,
+		},
+		areaServed: {
+			"@type": "City",
+			name: "Madison",
+			containedInPlace: {
+				"@type": "State",
+				name: "Wisconsin",
+			},
+		},
+		sameAs: ["https://discord.gg/fd3JUZc2CN", "https://github.com/karsey24/madmesh.net"],
+	},
+	{
+		"@type": "WebSite",
+		"@id": websiteId,
+		name: "Madison Mesh",
+		url: new URL("/", siteOrigin).href,
+		inLanguage: "en-US",
+		publisher: { "@id": orgId },
+	},
+	{
+		"@type": pageType,
+		"@id": webpageId,
+		url: canonicalUrl,
+		name: fullTitle,
+		description,
+		inLanguage: "en-US",
+		isPartOf: { "@id": websiteId },
+		about: { "@id": orgId },
+		...(!isHomePage && { breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` } }),
+		...webPageProps,
+	},
+	...(!isHomePage
+		? [
+				{
+					"@type": "BreadcrumbList",
+					"@id": `${canonicalUrl}#breadcrumb`,
+					itemListElement: [
+						{
+							"@type": "ListItem",
+							position: 1,
+							name: "Home",
+							item: new URL("/", siteOrigin).href,
+						},
+						{
+							"@type": "ListItem",
+							position: 2,
+							name: title,
+							item: canonicalUrl,
+						},
+					],
+				},
+			]
+		: []),
+	...extraJsonLd,
+];
+
+const serializedJsonLd = JSON.stringify({
+	"@context": "https://schema.org",
+	"@graph": graph,
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -21,16 +122,38 @@ const isHomePage = Astro.url.pathname === "/";
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta name="theme-color" content="#111110" />
+		<meta name="generator" content={Astro.generator} />
+
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="stylesheet" href="/css/main.css" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={description} />
-		<title>{fullTitle}</title>
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Madison Mesh" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={resolvedOgImage} />
+		{useDefaultOgDimensions && <meta property="og:image:width" content={String(logoOg.width)} />}
+		{useDefaultOgDimensions && <meta property="og:image:height" content={String(logoOg.height)} />}
+		<meta property="og:image:alt" content={ogImageAlt} />
+
+		<meta name="twitter:card" content={resolvedTwitterCard} />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={resolvedOgImage} />
+		<meta name="twitter:image:alt" content={ogImageAlt} />
+
+		<script is:inline type="application/ld+json" set:html={serializedJsonLd} />
 	</head>
 	<body>
 		<Header />
-		{!isHomePage && <PageBanner />}
 		<main class="page-content">
 			<slot />
 		</main>

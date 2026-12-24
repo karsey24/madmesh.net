@@ -3,21 +3,59 @@ import Layout from "../layouts/Layout.astro";
 import GalleryBox from "../components/GalleryBox.astro";
 import treeNodeHangingOrum from "../assets/tree-node-hanging-Orum.jpg";
 import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
+
+const buildHowToJsonLd = {
+	"@type": "HowTo",
+	name: "How to build an outdoor LoRa mesh node",
+	description: "Step-by-step guide to flashing, weatherproofing, powering, and mounting an outdoor Madison Mesh node.",
+	step: [
+		{
+			"@type": "HowToStep",
+			position: 1,
+			name: "Flash firmware",
+			text: "Flash and configure your radio indoors and verify it can hear local nodes before sealing the enclosure.",
+		},
+		{
+			"@type": "HowToStep",
+			position: 2,
+			name: "Prepare the enclosure",
+			text: "Drill antenna and cable entries on the bottom or sides of a weatherproof box and seal penetrations with cable glands.",
+		},
+		{
+			"@type": "HowToStep",
+			position: 3,
+			name: "Mount the radio inside",
+			text: "Secure the board inside the enclosure, leave slack on the antenna pigtail, and include a desiccant packet.",
+		},
+		{
+			"@type": "HowToStep",
+			position: 4,
+			name: "Connect power and test",
+			text: "Verify polarity and solar panel voltage with a multimeter before connecting power, then confirm the node boots and charges.",
+		},
+		{
+			"@type": "HowToStep",
+			position: 5,
+			name: "Mount the enclosure and antenna",
+			text: "Mount the enclosure securely for wind and snow loads with the antenna at or above the roofline and a short coax run.",
+		},
+	],
+};
 ---
 
 <Layout
 	title="Build a Node"
-	description="Learn how to build a Madison Mesh node — from choosing hardware and enclosures to solar power and secure mounting."
+	description="Hardware, antennas, enclosures, solar power, and setup tips for building a Madison Mesh node."
+	jsonLd={buildHowToJsonLd}
 >
 	<div class="container">
 		<section class="section">
 			<h1>Build a Node</h1>
 			<p>
-				A "node" is just a LoRa radio with the right firmware, a good antenna, and a power source. You can
-				have a basic indoor node running in under an hour, or build a weatherproof solar-powered outdoor
-				node that runs for years with no maintenance. Many amazing pre-built options are also available.
+				A node is a LoRa radio with the right firmware, an antenna, and a power source. You can set up a
+				basic indoor node in under an hour, or build a weatherproof solar node that runs outdoors
+				year-round. Pre-built options work well too.
 			</p>
-			<p>This page covers common builds from simplest to most capable. Start wherever makes sense for you.</p>
 		</section>
 
 		<hr class="divider" />
@@ -28,11 +66,10 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 
 			<div class="card-grid">
 				<div class="card">
-					<span class="card-icon">🏠</span>
 					<h3>Indoor / Window Node</h3>
 					<p style="font-size:0.95rem; margin-bottom: 0.75rem;">
-						The simplest possible node. A LoRa radio plugged into a USB charger, placed in an
-						upper-floor window with the stock or a short external antenna.
+						The simplest setup: a LoRa radio plugged into a USB charger and placed in an upper-floor
+						window with the stock antenna or a short external whip.
 					</p>
 					<p class="text-muted" style="font-size:0.85rem; margin-bottom: 0;">
 						<strong>Cost:</strong> $15–$50 &bull; <strong>Range:</strong> 0.5–3 mi &bull; <strong
@@ -41,28 +78,26 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 					</p>
 				</div>
 				<div class="card">
-					<span class="card-icon">🔌</span>
 					<h3>Outdoor / Wired Node</h3>
 					<p style="font-size:0.95rem; margin-bottom: 0.75rem;">
-						Radio in a weatherproof enclosure mounted outside, powered via a USB or PoE cable from
+						A radio in a weatherproof enclosure mounted outside, powered via a USB or PoE cable from
 						indoors. Best range improvement for the cost.
 					</p>
 					<p class="text-muted" style="font-size:0.85rem; margin-bottom: 0;">
 						<strong>Cost:</strong> $50+ &bull; <strong>Range:</strong> 2–10+ mi &bull; <strong
 							>Resilience:</strong
-						> Strong to weather, but vulnerable to power outages
+						> Handles weather well, but goes down in a power outage without a battery
 					</p>
 				</div>
 				<div class="card">
-					<span class="card-icon">☀️</span>
 					<h3>Solar / Off-Grid Node</h3>
 					<p style="font-size:0.95rem; margin-bottom: 0.75rem;">
-						A fully self-contained node with solar panel, LiPo battery, and MPPT charge controller.
-						Can be placed anywhere with sunlight — no power outlet needed.
+						A self-contained node with a solar panel, battery, and charge controller. Can go anywhere
+						with decent sunlight, with no outlet required.
 					</p>
 					<p class="text-muted" style="font-size:0.85rem; margin-bottom: 0;">
 						<strong>Cost:</strong> $30+ &bull; <strong>Range:</strong> 2–10+ mi &bull;
-						<strong>Resilience:</strong> Strong to weather and power outages
+						<strong>Resilience:</strong> Handles weather and power outages
 					</p>
 				</div>
 			</div>
@@ -75,82 +110,91 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 			<h2>What You Need</h2>
 
 			<h3 style="margin-top: 1.5rem;">The Radio</h3>
-			<p>For solar nodes, choose the most power-efficient options first. Recommended order:</p>
+			<p>For solar nodes, pick a low-power nRF52-based board. Recommended order:</p>
 			<ul style="color: var(--clr-light); padding-left: 1.5rem; margin-bottom: 1.5rem; line-height: 2;">
 				<li>
-					Rak Meshtastic Starter Kit (<a
-						href="https://store.rokland.com/products/rak-wireless-wisblock-meshtastic-starter-kit#"
-						target="_blank">regular</a
+					RAK Meshtastic Starter Kit (<a
+						href="https://store.rokland.com/products/rak-wireless-wisblock-meshtastic-starter-kit"
+						target="_blank"
+						rel="noopener noreferrer">regular</a
 					> and <a
 						href="https://store.rokland.com/products/rakwireless-mini-meshtastic-starter-kit-us915-rak19003-4631-sku-115093"
-						target="_blank">mini</a
+						target="_blank"
+						rel="noopener noreferrer">mini</a
 					>)
 				</li>
 				<li>
 					<a
 						href="https://www.seeedstudio.com/XIAO-nRF52840-Wio-SX1262-Kit-for-Meshtastic-p-6400.html"
-						target="_blank">Seeed XIAO nRF52840 &amp; Wio-SX1262 Kit</a
+						target="_blank"
+						rel="noopener noreferrer">Seeed XIAO nRF52840 &amp; Wio-SX1262 Kit</a
 					>
 				</li>
 				<li>
-					<a href="https://heltec.org/project/mesh-node-t114/" target="_blank">Heltec T114</a>
+					<a href="https://heltec.org/project/mesh-node-t114/" target="_blank" rel="noopener noreferrer"
+						>Heltec T114</a
+					>
 				</li>
 			</ul>
 			<p class="text-muted">
-				For non-solar nodes, use <a href="https://heltec.org/project/wifi-lora-32-v4/" target="_blank"
-					>Heltec V4</a
-				>.
+				For non-solar nodes, the <a
+					href="https://heltec.org/project/wifi-lora-32-v4/"
+					target="_blank"
+					rel="noopener noreferrer">Heltec V4</a
+				> is a solid choice.
 			</p>
 
 			<h3 style="margin-top: 2rem;">Antenna</h3>
 			<p>
-				See the <a href="/coverage">Coverage &amp; Antennas</a> page for a full breakdown, or visit the
-				<a href="https://meshtastic.org/docs/hardware/antennas/">Meshtastic Antennas Guide</a> for specific model
-				recommendations. For most fixed nodes, any <strong>3–5 dBi 915 MHz fiberglass omni antenna </strong> is
-				a good choice ($10–$25 on Amazon). Make sure the connector matches your radio (usually RP-SMA or SMA female).
+				See the <a href="/coverage">Coverage &amp; Antennas</a> page for details, or visit the
+				<a href="https://meshtastic.org/docs/hardware/antennas/" target="_blank" rel="noopener noreferrer"
+					>Meshtastic Antennas Guide</a
+				> for specific models. For most fixed nodes, a <strong>3–5 dBi 915 MHz fiberglass omni antenna</strong>
+				is a good choice ($10–$25). Make sure the connector matches your radio or pigtail (usually SMA or
+				N-type; watch out for RP-SMA connectors, which won&rsquo;t fit standard SMA).
 			</p>
 
 			<h3 style="margin-top: 2rem;">Enclosure (outdoor builds)</h3>
-			<p class="reduced-bottom">For outdoor use your radio must be protected from moisture. Common options:</p>
+			<p class="reduced-bottom">Outdoor radios need to stay dry. Common options:</p>
 			<ul style="color: var(--clr-light); padding-left: 1.5rem; margin-bottom: 1.5rem; line-height: 2;">
 				<li>
 					<a
 						href="https://www.amazon.com/TICONN-Waterproof-Electrical-Junction-Enclosure/dp/B0BZR3GZ4V?th=1"
-						>TICONN ABS junction box</a
-					>: cheap and widely available, comes in sizes to fit most boards. Use cable glands for wire
-					entry.
+						target="_blank"
+						rel="noopener noreferrer">TICONN ABS junction box</a
+					>: cheap, widely available, and comes in sizes that fit most boards. Use cable glands for
+					wire entry.
 				</li>
 				<li>
 					<a
 						href="https://www.instructables.com/Meshtastic-Harbor-Breeze-Solar-Node/"
 						target="_blank"
-						rel="noopener noreferrer">Meshtastic Harbor Breeze Solar Node</a
-					>: a popular DIY solar node design with 3D-printed parts and off-the-shelf components. Great
-					for stealthy, HOA-compliant builds.
+						rel="noopener noreferrer">Harbor Breeze Solar Node</a
+					>: a popular DIY build using a modified solar landscape light and 3D-printed parts. Works
+					well for low-profile or HOA-friendly installs.
 				</li>
 				<li>
-					<strong>3D-printed enclosures</strong>: community members share designs. PETG or ASA plastic
-					handles outdoor UV and temperature. Take extra precautions to ensure these are fully sealed
-					against water ingress.
+					<strong>3D-printed enclosures</strong>: community members share designs. Use PETG or ASA for
+					UV and temperature resistance, and seal joints carefully against water ingress.
 				</li>
 				<li>
-					<strong>Commercial outdoor IoT cases</strong>: RAK makes enclosures designed specifically for
-					their WisBlock modules, and other companies make similar cases for popular boards.
+					<strong>Commercial outdoor IoT cases</strong>: RAK makes enclosures specifically for WisBlock
+					modules, and other vendors carry cases for common boards.
 					<a href="https://www.iot-bots.com/" target="_blank" rel="noopener noreferrer">iot-bots.com</a>
-					is a good source for these.
+					is one source for these.
 				</li>
 			</ul>
 
 			<h3 style="margin-top: 2rem;">Power</h3>
 			<ul style="color: var(--clr-light); padding-left: 1.5rem; margin-bottom: 1rem; line-height: 2;">
 				<li>
-					<strong>Indoor / wired:</strong> Any 5V USB power adapter. A small lithium battery can add hours
-					of backup.
+					<strong>Indoor / wired:</strong> Any 5V USB power adapter. Adding a small lithium battery gives
+					hours of backup during outages.
 				</li>
 				<li>
-					<strong>Solar:</strong> A 3–10W solar panel, a 2000–10000 mAh Li-Ion or LiFePo4 battery, and a small
-					MPPT solar charge controller (e.g., CN3791-based modules). Most radios have a built-in charging circuit,
-					however, the charging speed is often slow.
+					<strong>Solar:</strong> A 3–10W solar panel, a 2000–10000 mAh Li-Ion or LiFePO4 battery, and a
+					small MPPT solar charge controller (such as a CN3791-based module). Most boards have built-in
+					charging circuits, though they tend to charge slowly.
 				</li>
 			</ul>
 
@@ -158,11 +202,10 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 				class="card"
 				style="margin-top: 1.5rem; background-color: oklch(22% 0.06 232.69); border-color: var(--clr-primary-darker);"
 			>
-				<h3 style="color: var(--clr-primary);">💬 Community tip</h3>
+				<h3 style="color: var(--clr-primary);">Community builds</h3>
 				<p style="margin-bottom: 0;">
-					The Madison Mesh Discord has a <strong>#building</strong> channel where members share their specific
-					builds, enclosure choices, and what's working well in Wisconsin's climate. If you're unsure what
-					to buy, ask there first!
+					Check the <strong>#building</strong> channel on Discord to see parts lists, enclosures, and solar
+					setups that hold up through Wisconsin winters. If you&rsquo;re unsure what to buy, ask there first.
 				</p>
 			</div>
 		</section>
@@ -173,9 +216,7 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 		<section class="section">
 			<h2>Building an Outdoor Node (Step by Step)</h2>
 			<p>
-				This is the build we recommend for most community members who want to make a real impact on network
-				coverage. It's more capable than an indoor node, and can run indefinitely if set up with solar
-				power.
+				An outdoor node gets much better range than an indoor unit and can run unattended on solar power.
 			</p>
 
 			<div class="steps">
@@ -184,9 +225,9 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 					<div class="step-body">
 						<h3>Flash firmware</h3>
 						<p>
-							Before boxing everything up, flash and configure your radio indoors first. See the
-							<a href="/getting-started">Getting Started</a> guide for firmware flashing instructions.
-							Test that it connects to the Madison Mesh channel and can see other nodes.
+							Flash and configure your radio indoors before closing up the enclosure. See the
+							<a href="/getting-started">Getting Started</a> guide for flashing steps, and verify it
+							can hear other local nodes.
 						</p>
 					</div>
 				</div>
@@ -195,10 +236,9 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 					<div class="step-body">
 						<h3>Prepare the enclosure</h3>
 						<p>
-							Drill or cut holes for the antenna connector and USB cable entry. Use cable glands to
-							seal around any wire penetrations. Silicone sealant around edges can add extra
-							weather protection. Avoid drilling on the top of the box, as water may eventually
-							drip inside. Drill on the bottom or sides so water doesn't collect around entries.
+							Drill holes for the antenna connector and any power cable entry. Use cable glands around
+							wire penetrations, and silicone sealant where needed. Drill on the bottom or sides
+							rather than the top so water doesn&rsquo;t pool around entries and drip inside.
 						</p>
 					</div>
 				</div>
@@ -207,14 +247,14 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 					<div class="step-body">
 						<h3>Mount the radio inside</h3>
 						<p>
-							Secure the radio inside the box using double-sided foam tape, a 3D-printed bracket,
-							or short standoffs. Leave enough slack in the antenna pigtail to close the box
-							easily. Add a desiccant packet to absorb any moisture that sneaks in.
+							Secure the radio inside the box with double-sided foam tape, a 3D-printed bracket, or
+							short standoffs. Leave enough slack in the antenna pigtail to close the lid cleanly, and
+							drop in a desiccant packet for stray moisture.
 							<br />
 							<br />
 							<i
-								>Warning: Some adhesives are strong and can pull components off of the PCB if
-								removed later.</i
+								>Warning: Strong adhesives can pull components off the PCB if you remove the board
+								later.</i
 							>
 						</p>
 					</div>
@@ -225,13 +265,12 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 						<h3>Connect power and test</h3>
 						<p>
 							<strong
-								>Check the polarity of ALL power connections, and never solder or connect wires
-								while any power is plugged in.</strong
-							> Test your solar panel in direct sunlight with a multimeter to confirm it's putting out
-							the expected voltage before connecting it to your radio. Rak WisBlock boards cannot exceed
-							5.5V on the solar input, for example. Once you are certain that the voltage and polarity
-							are correct, connect your power source and test that the node powers on and connects to
-							another node. If using solar, make sure the battery is charging properly.
+								>Check the polarity of every power connection, and never solder or wire anything while
+								power is attached.</strong
+							> Test your solar panel in direct sunlight with a multimeter to verify its voltage before
+							connecting it to the board (RAK WisBlock solar inputs cannot exceed 5.5V, for example).
+							Once polarity and voltage are verified, power the node on, confirm it talks to another
+							node, and check that the battery charges.
 						</p>
 					</div>
 				</div>
@@ -240,11 +279,10 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 					<div class="step-body">
 						<h3>Mount the enclosure and antenna</h3>
 						<p>
-							Now that you know your radio is function, strategically locate a spot to mount your
-							radio. Be sure to account for future wind and snow loads! Mount the box to a mast,
-							pole, eave, or wall using U-bolts, hose clamps, zip ties, or stainless screws. Mount
-							the antenna with its base at or above the roofline — the higher, the better. Keep the
-							antenna coax run as short as possible.
+							Once you know the radio works, pick a mounting spot and account for wind and snow loads.
+							Attach the box to a mast, pole, eave, or wall with U-bolts, hose clamps, UV-rated zip
+							ties, or stainless screws. Place the antenna base at or above the roofline whenever
+							possible, and keep the coax run as short as you can.
 						</p>
 					</div>
 				</div>
@@ -269,38 +307,44 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 		<section class="section">
 			<h2>Node configuration tips</h2>
 			<p>
-				Once your node is online, set it to the correct <strong>role</strong> for its purpose:
+				Once your node is online, set it to the right <strong>role</strong> for how it will be used:
 			</p>
 			<h4>Meshtastic roles</h4>
 			<ul style="color: var(--clr-light); padding-left: 1.5rem; margin-bottom: 1rem; line-height: 2;">
 				<li>
-					<strong>Client</strong> — best for mobile/handheld nodes. Relays messages unless configured not to.
+					<strong>Client:</strong> default for handheld and mobile nodes. Relays messages automatically
+					when needed.
 				</li>
 				<li>
-					<strong>Client</strong> — best for saving battery life. Does not relay any messages.
+					<strong>Client Mute:</strong> best for extra indoor nodes or saving battery. Sends and receives
+					messages without relaying traffic for other nodes.
 				</li>
 				<li>
-					<strong>Client Base</strong> — best for fixed nodes, prioritizes messages from nodes in its favorite
-					list.
+					<strong>Client Base:</strong> best for a fixed home or roof node; prioritizes relaying traffic to
+					and from nodes in its favorites list.
 				</li>
 				<li>
-					<strong>Router</strong> — do not use router. It hurts the network in 99% of cases.
+					<strong>Router:</strong> do not use <code>Router</code> unless coordinated with the local group for
+					a high-elevation site. On typical nodes it hurts the network.
 				</li>
 			</ul>
 			<h4>MeshCore roles</h4>
 			<p>
-				For MeshCore, repeaters are the only nodes that relay messages, and companions are the only nodes
-				that can send messages. Set fixed nodes to repeater, and handheld nodes to companion.
+				On MeshCore, only <strong>repeaters</strong> forward messages, and only <strong>companions</strong>
+				send and receive chat messages. Flash fixed relay nodes as repeaters and personal/handheld nodes as
+				companions.
 				<br />
 				<br />
-				If you are setting up a repeater, check the repeater list below and make sure that your node's public
-				key is not going to conflict with an existing repeater. Conflicts are based on the first two characters
-				(e.x. BA) of the public key. Use <a href="https://gessaman.com/mc-keygen/"
-					>gessaman's key generator</a
+				Before bringing a new repeater online, check the repeater list below so your repeater&rsquo;s public
+				key prefix (the first 2 to 4 hex characters, e.g. <code>BA</code> or <code>BA3F</code>, depending on
+				path hash mode) doesn&rsquo;t collide with an existing local repeater. You can generate a non-conflicting
+				key with <a href="https://gessaman.com/mc-keygen/" target="_blank" rel="noopener noreferrer"
+					>gessaman&rsquo;s key generator</a
 				>.
 			</p>
 			<iframe
 				src="https://msn.meshmapper.net/embed_repeaters.php?mode=dark"
+				title="Madison Mesh active MeshCore repeaters"
 				width="100%"
 				height="500"
 				style="border: none;"
@@ -311,10 +355,14 @@ import treeNodeHangingW1SCO from "../assets/tree-node-hanging-W1SCO.jpg";
 			<br />
 			<h4>Final steps</h4>
 			<p>
-				<a href="https://config.meshcore.dev/">MeshCore configuration tool</a> &bull; <a
-					href="https://meshtastic.org/docs/configuration/">Meshtastic documentation</a
+				<a href="https://config.meshcore.io/" target="_blank" rel="noopener noreferrer"
+					>MeshCore configuration tool</a
+				> &bull; <a href="https://meshtastic.org/docs/configuration/" target="_blank" rel="noopener noreferrer"
+					>Meshtastic documentation</a
 				> &bull;
-				<a href="https://discord.gg/fd3JUZc2CN">Ask questions on Discord</a>
+				<a href="https://discord.gg/fd3JUZc2CN" target="_blank" rel="noopener noreferrer"
+					>Ask questions on Discord</a
+				>
 			</p>
 		</section>
 	</div>

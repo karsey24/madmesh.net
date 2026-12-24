@@ -1,40 +1,41 @@
-# Created using Astro
+# madmesh.net
 
-## 🚀 Project Structure
+Built with Astro and deployed to Cloudflare Workers.
 
-Inside of this project, you'll see the following folders and files:
+## Project Structure
 
 ```text
 /
 ├── public/
-│   └── ... any files or resources that need to be available from the website directly
-├── src
-│   ├── assets
-│   │   └── ... any files or resources that will be displayed in page content
-│   ├── components
-│   │   └── Header, Footer, PageBanner, and maybe more in the future.
-│   ├── layouts
-│   │   └── Layout.astro (just the one for now)
-│   └── pages
-│       └── Actual content for all of the pages!
+│   └── Static assets served directly (CSS, favicons, hero images)
+├── src/
+│   ├── assets/
+│   │   └── Page images processed by Astro
+│   ├── components/
+│   │   └── Header, Footer, PageBanner, GalleryBox, SingleImageBox
+│   ├── layouts/
+│   │   └── Layout.astro
+│   └── pages/
+│       └── Site pages
+├── astro.config.mjs
+├── cloudflare.config.ts
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [the official guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Commands
 
-## 🧞 Commands
+All commands are run from the root of the project:
 
-All commands are run from the root of the project, from a terminal:
+| Command                   | Action                                            |
+| :------------------------ | :------------------------------------------------ |
+| `npm install`             | Install dependencies                              |
+| `npm run dev`             | Start local dev server at `localhost:4321`        |
+| `npm run build`           | Build the production site                         |
+| `npm run preview`         | Preview the production build locally              |
+| `npm run deploy`          | Build and deploy to Cloudflare Workers            |
+| `npm run astro -- check`  | Run TypeScript and Astro diagnostics              |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Contributing
 
-## 👀 Want to learn more?
+Refer to [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-Refer to the contribution guidelines

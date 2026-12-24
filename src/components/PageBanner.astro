@@ -1,21 +1,32 @@
 ---
 import msnLogo from "../assets/logo.png";
+
+interface Props {
+	title: string;
+	description: string;
+	href: string;
+	ctaText?: string;
+	ariaLabel?: string;
+}
+
+const { title, description, href, ctaText = "Event details ↗", ariaLabel = title } = Astro.props;
+const isExternal = href.startsWith("http://") || href.startsWith("https://");
 ---
 
-<div class="page-banner" aria-label="MARA Hamfest 2026 invite">
+<div class="page-banner" aria-label={ariaLabel}>
 	<div class="page-banner-inner">
 		<img src={msnLogo.src} alt="Madison Mesh logo" height="52" width="52" />
 		<div class="page-banner-copy">
-			<h2>Mesh @ MARA Hamfest 2026</h2>
-			<p>Meet up with Mesh enthusiasts and HAM operators in person.</p>
+			<h2>{title}</h2>
+			<p>{description}</p>
 		</div>
 		<a
-			href="https://w9hsy.org/mara-hamfest-2026/"
-			target="_blank"
-			rel="noopener noreferrer"
+			href={href}
+			target={isExternal ? "_blank" : undefined}
+			rel={isExternal ? "noopener noreferrer" : undefined}
 			class="btn btn-sm btn-primary"
 		>
-			Event details ↗
+			{ctaText}
 		</a>
 	</div>
 </div>

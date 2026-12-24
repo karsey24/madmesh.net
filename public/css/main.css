@@ -180,18 +180,6 @@ a:hover {
     border-color: var(--clr-primary);
 }
 
-.nav-toggle-bar {
-    display: block;
-    width: 18px;
-    height: 2px;
-    background-color: currentColor;
-    border-radius: 2px;
-}
-
-.nav-toggle-bar + .nav-toggle-bar {
-    margin-top: 4px;
-}
-
 .nav-menu {
     display: block;
 }
@@ -697,16 +685,6 @@ a:hover {
 .card:hover {
     border-color: var(--clr-primary);
     transform: translateY(-2px);
-}
-
-.card.card-alternate {
-    background-color: var(--clr-secondary-semi-transparent);
-}
-
-.card-icon {
-    font-size: 2rem;
-    margin-bottom: 0.75rem;
-    display: block;
 }
 
 .card h3 {

@@ -5,18 +5,19 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "npm run build && wrangler dev",
+    "preview": "astro preview",
     "astro": "astro",
-    "deploy": "npm run build && wrangler deploy",
-    "cf-typegen": "wrangler types"
+    "deploy": "npm run build && cf deploy --prebuilt",
+    "cf-typegen": "cf workers types"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.6",
-    "@astrojs/cloudflare": "^12.6.12",
-    "astro": "^5.17.1",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^15.0.0",
+    "astro": "^7.5.3",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "wrangler": "^4.69.0"
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.4.0"
   }
 }

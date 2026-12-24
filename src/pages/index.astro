@@ -1,13 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SingleImageBox from "../components/SingleImageBox.astro";
 import GalleryBox from "../components/GalleryBox.astro";
 import nodeEaveIHateComputers from "../assets/node-eave-iHateComputers.jpg";
 import outdoorNodeGutsIHateComputers from "../assets/outdoor-node-guts-iHateComputers.jpg";
 import tinyHandheldNodeCloseupOrum from "../assets/tiny-handheld-node-closeup-Orum.jpg";
 ---
 
-<Layout title="Madison Mesh" description="Building a decentralized mesh radio network in Madison, Wisconsin.">
+<Layout title="Madison Mesh" description="Building an open mesh radio network in Madison, Wisconsin.">
 	<!-- Hero Banner -->
 	<section class="hero-banner" aria-label="Site hero">
 		<div class="hero-slides" aria-hidden="true">
@@ -20,8 +19,8 @@ import tinyHandheldNodeCloseupOrum from "../assets/tiny-handheld-node-closeup-Or
 		<div class="hero-content">
 			<h1>We're building a decentralized mesh radio network in Madison</h1>
 			<p>
-				Madison Mesh is a community of radio hobbyists connecting our city through decentralized, off-grid
-				communication technology <i>without</i> cell towers or internet.
+				Madison Mesh is a community of radio hobbyists connecting the area with off-grid mesh radios that
+				work <i>without</i> cell towers or internet.
 			</p>
 			<div class="hero-actions">
 				<a href="/getting-started" class="btn btn-primary">Get Started</a>
@@ -57,42 +56,40 @@ import tinyHandheldNodeCloseupOrum from "../assets/tiny-handheld-node-closeup-Or
 	<!-- What is Madison Mesh -->
 	<div class="container">
 		<section class="section">
-			<h1>What do we do?</h1>
+			<h2>What do we do?</h2>
 			<p>
-				Madison Mesh is a local community of hobbyists who use "mesh" radio technologies to communicate.
-				Mesh radios pass messages through a network of nodes, allowing communication without relying on
-				traditional infrastructure like cell towers or internet connections.
+				Madison Mesh is a local group of hobbyists using mesh radio networks to communicate across the
+				city. Mesh radios pass messages between nodes without relying on cell towers or internet
+				connections.
 				<br />
 				<br />
-				We primarily use <a href="https://meshcore.co.uk/" target="_blank" rel="noopener noreferrer"
+				We primarily use <a href="https://meshcore.io/" target="_blank" rel="noopener noreferrer"
 					>MeshCore</a
 				>
 				and <a href="https://meshtastic.org/" target="_blank" rel="noopener noreferrer">Meshtastic</a>. Both
-				are open-source software that run on affordable LoRa radios you can buy for under $50.
+				are open-source firmware projects that run on affordable LoRa radios you can buy for under $50.
 			</p>
+		</section>
 
-			<hr class="divider" />
+		<hr class="divider" />
 
-			<!-- How do I join? -->
-			<section class="section">
-				<h1>How do I join?</h1>
-				<p>
-					All you need to get started is a LoRa radio ($35&ndash;$50). Visit our
-					<a href="/getting-started">Getting Started</a> guide for a full walkthrough from buying hardware
-					to sending your first message on the mesh.
-					<br />
-					<br />
-					Madison Mesh primarily uses <strong>MeshCore</strong> hardware, but we also have members on Meshtastic.
-					Both projects support a lot of the same devices, so you don&rsquo;t need to worry about picking the
-					&ldquo;right&rdquo; one upfront.
-					<br />
-					<br />
-					<strong class="text-secondary"
-						>We are actively growing the network &mdash; every new node helps! Please join us.</strong
-					>
-				</p>
-				<a href="/getting-started" class="btn btn-primary">See the Getting Started Guide &rarr;</a>
-			</section>
+		<!-- How do I join? -->
+		<section class="section">
+			<h2>How do I join?</h2>
+			<p>
+				All you need to get started is a LoRa radio ($35&ndash;$50). Visit our
+				<a href="/getting-started">Getting Started</a> guide for a walkthrough from buying hardware to
+				sending your first message on the mesh.
+				<br />
+				<br />
+				Madison Mesh primarily uses <strong>MeshCore</strong>, and we also have members on Meshtastic. Both
+				projects support a lot of the same hardware, so you don&rsquo;t need to worry about locking yourself
+				into one upfront.
+				<br />
+				<br />
+				<strong class="text-secondary">The network is still growing, and every new node helps.</strong>
+			</p>
+			<a href="/getting-started" class="btn btn-primary">See the Getting Started Guide &rarr;</a>
 
 			<GalleryBox
 				images={[
@@ -113,6 +110,7 @@ import tinyHandheldNodeCloseupOrum from "../assets/tiny-handheld-node-closeup-Or
 
 			<iframe
 				src="https://msn.meshmapper.net/embed.php"
+				title="Madison Mesh live MeshCore coverage map"
 				width="100%"
 				height="400"
 				style="border: none; margin-top: 2em;"

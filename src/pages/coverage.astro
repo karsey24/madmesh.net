@@ -11,43 +11,39 @@ import Layout from "../layouts/Layout.astro";
 		<section class="section">
 			<h1>Coverage &amp; Antennas</h1>
 			<p>
-				LoRa uses a spread-spectrum modulation technique on the 915 MHz ISM band (in North America) that
-				allows signals to reach much further than Wi-Fi or Bluetooth. In ideal conditions, a node placed in
-				an elevated location can span <strong>10+ miles</strong>. However, a node sitting on a desk indoors
-				may only reach a few blocks.
-				<br />
-				<br />
+				LoRa uses spread-spectrum modulation on the 915 MHz ISM band in North America, reaching much
+				further than Wi-Fi or Bluetooth. With clear line of sight from an elevated spot, a single link can
+				reach <strong>10+ miles</strong>. A radio sitting on a desk indoors may only reach a few blocks.
 			</p>
 
-			<h2>The following factors affect LoRa coverage:</h2>
+			<h2>What affects LoRa range</h2>
 			<div class="card-grid">
 				<div class="card">
 					<h3>Line of Sight</h3>
 					<p>
-						LoRa performs best when there's an unobstructed path between nodes. Hills, buildings, and
-						dense trees all reduce range. Even a few feet of extra elevation can dramatically improve
-						coverage.
+						LoRa works best with an unobstructed path between antennas. Hills, buildings, and dense
+						trees cut range down quickly. Even a few extra feet of height can make a big difference.
 					</p>
 				</div>
 				<div class="card">
 					<h3>Urban Environments</h3>
 					<p>
-						In a city like Madison, buildings degrade range significantly. Most nodes can reliably
-						reach 0.5–3 miles urban, or 2–10 miles from a rooftop or elevated location.
+						In a city like Madison, buildings cut into range. Expect roughly 0.5–3 miles at street
+						level, or 2–10 miles from a rooftop or other elevated spot.
 					</p>
 				</div>
 				<div class="card">
 					<h3>Mesh Relaying</h3>
 					<p>
-						The power of mesh is that each node forwards messages for others. Even if two nodes can't
-						see each other directly, they can communicate through intermediate nodes in the network.
+						Intermediate nodes (repeaters on MeshCore, or client nodes on Meshtastic) forward
+						messages so two radios can reach each other even without direct line of sight.
 					</p>
 				</div>
 				<div class="card">
 					<h3>Weather &amp; Season</h3>
 					<p>
-						LoRa range is relatively immune to rain but Wisconsin's terrain and foliage density in
-						summer can reduce effective range. Winter (bare trees) often improves coverage noticeably.
+						Rain barely affects 915 MHz LoRa, but summer foliage absorbs signal noticeably. Range
+						often improves in winter once the leaves are off the trees.
 					</p>
 				</div>
 			</div>
@@ -59,10 +55,9 @@ import Layout from "../layouts/Layout.astro";
 		<section class="section">
 			<h2>Coverage in the Madison Area</h2>
 			<p>
-				Madison's geography is challenging for mesh networking. The isthmus between the two lakes creates
-				natural elevation gradients, and the surrounding hills and bluffs tend to block line of sight.
-				However, strategic node placement can still provide robust coverage across large portions of the
-				city from a single location.
+				Madison&rsquo;s terrain can be tricky for radio. The lakes create open paths across the water,
+				while hills and bluffs around the city block line of sight. Even so, a single well-placed high
+				node can cover a large share of the metro area.
 			</p>
 		</section>
 		<section class="section">
@@ -73,10 +68,9 @@ import Layout from "../layouts/Layout.astro";
 					<div class="step-body">
 						<h3>Height is might</h3>
 						<p>
-							Nodes placed on HAM towers, rooftops, or in upper-floor windows dramatically
-							outperform ground-level placements. Even getting above the treeline makes a
-							meaningful difference. If you can see the Capitol dome from your location, you likely
-							have excellent coverage potential.
+							Nodes on ham towers, rooftops, or upper-floor windows outperform ground-level setups by
+							a wide margin. Getting above the local treeline helps a lot. If you can see the Capitol
+							dome from your location, you probably have good coverage potential.
 						</p>
 					</div>
 				</div>
@@ -85,13 +79,12 @@ import Layout from "../layouts/Layout.astro";
 					<div class="step-body">
 						<h3>Look for gaps in coverage</h3>
 						<p>
-							Currently the network is thinner on Madison's west and east sides, and in many
-							surrounding towns. If you're in Fitchburg, Monona, Middleton, Sun Prairie, or Verona
-							— you're in a great position to add needed coverage.
+							Coverage is thinner on parts of Madison&rsquo;s east and west sides and in surrounding
+							towns like Fitchburg, Monona, Middleton, Sun Prairie, and Verona.
 							<a href="https://msn.meshmapper.net/" target="_blank" rel="noopener noreferrer"
 								>Check the map</a
 							>
-							to see the current MeshCore network coverage.
+							to see current MeshCore coverage around your area.
 						</p>
 					</div>
 				</div>
@@ -104,8 +97,8 @@ import Layout from "../layouts/Layout.astro";
 		<section class="section">
 			<h2>Choosing an Antenna</h2>
 			<p>
-				The stock antenna that comes with most LoRa radios is adequate for portable use but a significant
-				upgrade is available for fixed nodes. Here are the main types:
+				The stock antenna included with most LoRa radios is fine for quick testing or pocket carry, but
+				replacing it makes a big difference for fixed nodes. Here are the main types:
 			</p>
 
 			<div class="card-grid card-grid-wide">
@@ -113,39 +106,40 @@ import Layout from "../layouts/Layout.astro";
 					<h3>Stock Stub/PCB Antenna</h3>
 					<p class="text-muted" style="font-size:0.85rem; margin-bottom: 0.5rem;">&le;2 dBi gain</p>
 					<p style="font-size:0.95rem;">
-						The small antenna included with most radios. Convenient for testing to see if nodes are
-						nearby. <strong>Generally not recommended</strong> — replace with any of the options below.
+						The small antenna included with most radios. Fine for checking if nodes are nearby, but
+						<strong>generally not recommended</strong> for regular use. Replace it with one of the
+						options below.
 					</p>
 				</div>
 				<div class="card">
 					<h3>Whip / Fiberglass Omni</h3>
 					<p class="text-muted" style="font-size:0.85rem; margin-bottom: 0.5rem;">3–6 dBi gain</p>
 					<p style="font-size:0.95rem;">
-						A good general-purpose upgrade. Sends signal in all horizontal directions equally. Great
-						for nodes that need to connect to neighbors on multiple sides. Look for N-type or
-						SMA-connector models designed for 915 MHz.
+						A good general-purpose upgrade that radiates evenly in all horizontal directions. Works
+						well when you need to talk to neighbors on multiple sides. Look for 915 MHz models with
+						N-type or SMA connectors.
 					</p>
 				</div>
 				<div class="card">
 					<h3>High-gain Fiberglass</h3>
 					<p class="text-muted" style="font-size:0.85rem; margin-bottom: 0.5rem;">8–15+ dBi gain</p>
 					<p style="font-size:0.95rem;">
-						Focuses signal out to the sides in a "flat donut" shape. Covers long distances better, but
-						less effective for nearby nodes or those in the direction of the nulls (above and below).
+						Flattens the signal pattern out toward the horizon in a thin donut shape. Reaches further
+						across flat ground, but performs worse for nearby nodes or sites much higher or lower
+						than yours.
 					</p>
 				</div>
 				<div class="card">
 					<h3>Yagi / Directional</h3>
 					<p class="text-muted" style="font-size:0.85rem; margin-bottom: 0.5rem;">8–15+ dBi gain</p>
 					<p style="font-size:0.95rem;">
-						Focuses signal in one direction. Very useful for long-distance point-to-point links (e.g.,
-						bridging between neighborhoods), but less helpful for the broader mesh.
+						Focuses signal in one direction. Useful for long point-to-point links between
+						neighborhoods or outlying towns, but less useful for general 360-degree coverage.
 						<br />
 						<br />
 						<i
-							>Some users in distant locations have had success using a directional antenna pointed
-							towards other nodes, and then a second node nearby with an omni antenna to relay
-							messages closer to home.</i
+							>Some operators in outlying areas point a directional antenna toward the main mesh and
+							run a second nearby node with an omni antenna to cover their neighborhood.</i
 						>
 					</p>
 				</div>
@@ -157,17 +151,17 @@ import Layout from "../layouts/Layout.astro";
 			>
 				<h3 style="color: var(--clr-primary);">Quick upgrade recommendation</h3>
 				<p style="margin-bottom: 0;">
-					For most users, spending $10-20 on a <strong>3–5 dBi 915 MHz omni antenna</strong> is a great choice.
-					The <a
+					For most setups, spending $10–$20 on a <strong>3–5 dBi 915 MHz omni antenna</strong> is the
+					easiest upgrade. The <a
 						href="https://muzi.works/products/whip-antenna-17cm"
 						target="_blank"
 						rel="noopener noreferrer">Muzi 17cm whip</a
-					> is a popular option for mobile nodes, and the
+					> is popular for portable nodes, and the
 					<a
 						href="https://store.rokland.com/products/alfa-aoa-915-5acm-5-dbi-omni-outdoor-915mhz-802-11ah-mini-antenna-for-lora-halow-application"
 						target="_blank"
 						rel="noopener noreferrer">Alfa 5dBi Omni</a
-					> is best for fixed outdoor nodes.
+					> works well for fixed outdoor nodes.
 				</p>
 			</div>
 		</section>
@@ -184,12 +178,11 @@ import Layout from "../layouts/Layout.astro";
 					<div class="step-body">
 						<h3>Keep coax cable short</h3>
 						<p>
-							RF signal is lost in coax cable. Use the shortest cable possible — ideally under 10
-							inches for low-cost RG174/RG316 coax. RG-58 is good for slightly longer runs. Try to
-							avoid runs over 3 feet, and try to use higher-quality LMR-200 or LMR-400 cable in
-							those scenarios. <strong
-								>Strongly consider mounting the radio close to the antenna and using a long
-								USB/power cable whenever possible.</strong
+							RF signal drops quickly over coax at 915 MHz. Keep runs as short as possible, ideally
+							under 10 inches for thin RG174/RG316 pigtails. RG-58 is okay for slightly longer runs,
+							and for anything over 3 feet use lower-loss LMR-200 or LMR-400. <strong
+								>When possible, mount the radio right next to the antenna and run a longer USB or
+								power cable instead.</strong
 							>
 						</p>
 					</div>
@@ -199,10 +192,10 @@ import Layout from "../layouts/Layout.astro";
 					<div class="step-body">
 						<h3>Common connectors</h3>
 						<p>
-							Most small LoRa boards use <strong>U.FL / IPEX</strong> connectors. Many outdoor fiberglass
-							antennas terminate in <strong>N-type</strong>. Be sure to check your specific radio's
-							connector type before buying an antenna or pigtail, and pay special attention to
-							avoid buying RP-SMA connectors when you need SMA.
+							Most small LoRa boards use <strong>U.FL / IPEX</strong> connectors internally, while
+							many outdoor fiberglass antennas terminate in <strong>N-type</strong>. Check your
+							radio&rsquo;s connector before ordering an antenna or pigtail, and double-check that you
+							aren&rsquo;t buying RP-SMA when you need SMA.
 						</p>
 					</div>
 				</div>
@@ -211,9 +204,10 @@ import Layout from "../layouts/Layout.astro";
 					<div class="step-body">
 						<h3>Interior vs. exterior</h3>
 						<p>
-							A node inside a window loses some signal through the glass and frame. An antenna
-							mounted outside on a pole or eave is always better. If running a cable outside is not
-							possible, place the node in the highest window facing the most open direction.
+							A node inside a window loses signal through the glass and framing (especially modern
+							low-E glass). Mounting the antenna outside on a pole or eave is always better. If
+							outside isn&rsquo;t an option, put the node in the highest window facing the most open
+							direction.
 						</p>
 					</div>
 				</div>
@@ -225,9 +219,8 @@ import Layout from "../layouts/Layout.astro";
 		<section class="section">
 			<h2>Want help with your setup?</h2>
 			<p>
-				Coverage and RF questions are a common topic in our Discord. Members can help with antenna
-				selection, placement ideas, and tell you whether existing nodes are likely in range of your
-				location.
+				Ask in our Discord for antenna picks, mounting ideas, or a quick check on whether existing nodes
+				are in range of your location.
 			</p>
 			<a
 				href="https://discord.gg/fd3JUZc2CN"
